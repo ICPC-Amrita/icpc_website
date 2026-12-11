@@ -1,0 +1,84 @@
+:root {
+  --color-maroon: #6e1423;
+  --color-maroon-dark: #4e0b16;
+  --color-brick: #b72b1d;
+  --color-brick-dark: #972216;
+  --color-burnt-orange: #c64b2e;
+  --color-gold: #d6a75c;
+  --color-gold-muted: #e6cba0;
+  --color-cream: #f5efe6;
+  --color-cream-dark: #eae0d0;
+  --color-white: #ffffff;
+  --color-brown: #493023;
+  --color-brown-muted: #6c5040;
+}
+
+html {
+  scroll-padding-top: 5.5rem;
+}
+
+/* Accessible skip link */
+.skip-link {
+  position: fixed;
+  inset-block-start: -100%;
+  inset-inline-start: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--color-maroon);
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: 1px solid var(--color-gold);
+  text-decoration: none;
+  transition: inset-block-start 0.15s ease;
+}
+
+.skip-link:focus {
+  inset-block-start: 1rem;
+  outline: 3px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* High-contrast accessible focus ring */
+:where(a, button, summary, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-maroon);
+  outline-offset: 3px;
+}
+
+/* Subtle archival paper grain */
+.paper-grain {
+  background-image: radial-gradient(
+    rgba(73, 48, 35, 0.03) 1px,
+    transparent 0
+  );
+  background-size: 24px 24px;
+}
+
+/* Native <details> accordion smooth intrinsic-size animation */
+.heritage-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.heritage-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .heritage-accordion details::details-content {
+    transition: block-size 0.4s cubic-bezier(0.19, 1, 0.22, 1),
+      content-visibility 0.4s cubic-bezier(0.19, 1, 0.22, 1),
+      display 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+    transition-behavior: allow-discrete;
+  }
+
+  .heritage-accordion summary .accordion-chevron {
+    transition: transform 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+}
+
+.heritage-accordion details[open] > summary .accordion-chevron {
+  transform: rotate(180deg);
+}
