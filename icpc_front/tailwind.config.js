@@ -5,6 +5,8 @@ module.exports = {
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "!./app/icpc_landing/node_modules/**",
+    "!./app/icpc_landing/.next/**",
   ],
   theme: {
   	extend: {
@@ -32,6 +34,27 @@ module.exports = {
   			},
   			scoreboard: '#0D1B3E',
   			hairline: '#E3E6ED',
+  			maroon: {
+  				DEFAULT: '#6e1423',
+  				dark: '#4e0b16',
+  			},
+  			brick: {
+  				DEFAULT: '#b72b1d',
+  				dark: '#972216',
+  			},
+  			'burnt-orange': '#c64b2e',
+  			gold: {
+  				DEFAULT: '#d6a75c',
+  				muted: '#e6cba0',
+  			},
+  			cream: {
+  				DEFAULT: '#f5efe6',
+  				dark: '#eae0d0',
+  			},
+  			brown: {
+  				DEFAULT: '#493023',
+  				muted: '#6c5040',
+  			},
   			card: {
   				DEFAULT: 'hsl(var(--card))',
   				foreground: 'hsl(var(--card-foreground))'
@@ -116,6 +139,8 @@ module.exports = {
   		},
   		fontFamily: {
   			display: ['var(--font-display)', 'sans-serif'],
+  			heading: ['var(--font-heading)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+  			editorial: ['var(--font-editorial)', 'ui-serif', 'Georgia', 'serif'],
   		},
   		backgroundSize: {
   			'dotted-size': '10px 1px'

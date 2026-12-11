@@ -389,6 +389,7 @@ export default function Navbar({ open, hero, darkSection }) {
         { label: "Preparation", href: "/beginner-guide", type: "link" },
         { label: "Selection Process", href: "/onsite-selection-process", type: "link", cta: "bg-red-600 hover:bg-red-700" },
         { label: "Contest Rules", href: "/contest-environment-rules-instructions", type: "link", cta: "bg-contest-blue hover:opacity-90" },
+        { label: "Schedule", href: "/icpc_landing", type: "link" },
         { label: "FAQs", href: "#faq", type: "scroll" },
         {
           label: "Explore",
