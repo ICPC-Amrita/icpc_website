@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Montserrat, Inter, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
-
+import type { ReactNode } from "react";
 const montserrat = Montserrat({
   variable: "--font-heading",
   subsets: ["latin"],
@@ -38,7 +38,12 @@ export const metadata: Metadata = {
   ],
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+
+export default function RootLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
   return (
     <html
       lang="en"
