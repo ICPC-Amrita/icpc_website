@@ -37,20 +37,18 @@
 //   );
 // }
 // import localFont from "next/font/local";
-import { Montserrat, Space_Grotesk } from "next/font/google"
+import localFont from "next/font/local";
 import "./globals.css";
 import { contestInfo } from "./_constants/contestInfo";
 
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'] // Adding common weights we'll need
-})
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  weight: ['500', '700'],
-  variable: '--font-display',
-})
+const spaceGrotesk = localFont({
+  src: [
+    { path: "../public/fonts/SpaceGrotesk-Medium.ttf", weight: "500", style: "normal" },
+    { path: "../public/fonts/SpaceGrotesk-Bold.ttf", weight: "700", style: "normal" },
+  ],
+  variable: "--font-display",
+  display: "swap",
+});
 
 const siteUrl = "https://amritaicpc.in";
 const title = `ICPC Amritapuri Regional ${contestInfo.year} | ICPC India`;
@@ -114,6 +112,12 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter:wght@400;500;600&family=Montserrat:wght@400;500;600;700;800&display=swap"
+        />
         {/* Google Tag Manager - GTM-MGVBWT6D */}
         <script dangerouslySetInnerHTML={{
           __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -134,13 +138,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         }} />
         {/* End Google Tag Manager - GTM-NSVTMHRB */}
       </head>
-      <body className={`${montserrat.className} ${spaceGrotesk.variable} overflow-x-hidden`}>
+      <body
+        className={`${spaceGrotesk.variable} overflow-x-hidden`}
+        style={{ fontFamily: "'Montserrat', ui-sans-serif, system-ui, sans-serif" }}
+      >
         {/* Google Tag Manager (noscript) - GTM-MGVBWT6D */}
         <noscript>
-          <iframe 
+          <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-MGVBWT6D"
-            height="0" 
-            width="0" 
+            height="0"
+            width="0"
             style={{ display: 'none', visibility: 'hidden' }}
           />
         </noscript>
@@ -148,10 +155,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
         {/* Google Tag Manager (noscript) - GTM-NSVTMHRB */}
         <noscript>
-          <iframe 
+          <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-NSVTMHRB"
-            height="0" 
-            width="0" 
+            height="0"
+            width="0"
             style={{ display: 'none', visibility: 'hidden' }}
           />
         </noscript>
@@ -160,4 +167,4 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </body>
     </html>
   );
-}
+}

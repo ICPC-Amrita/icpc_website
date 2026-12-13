@@ -13,6 +13,7 @@
     "isolatedModules": true,
     "jsx": "preserve",
     "baseUrl": ".",                             // ✅ required for path aliases
+    "ignoreDeprecations": "6.0",
     "paths": {
       "@/*": ["./*"],
       "@/app-components/*": ["app/components/*"],  // ✅ components inside app/
@@ -32,6 +33,10 @@
     "**/*.jsx"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "app/icpc_landing/node_modules",
+    "app/icpc_landing/.next",
+    "app/icpc_landing/next.config.ts",
+    "app/icpc_landing/src/_app/layout.tsx"
   ]
 }

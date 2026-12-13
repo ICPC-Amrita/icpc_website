@@ -1,4 +1,7 @@
 :root {
+  --font-heading: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: "Cormorant Garamond", ui-serif, Georgia, serif;
   --color-maroon: #6e1423;
   --color-maroon-dark: #4e0b16;
   --color-brick: #b72b1d;
