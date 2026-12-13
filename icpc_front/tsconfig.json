@@ -8,17 +8,15 @@
     "incremental": true,
     "module": "esnext",
     "esModuleInterop": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
     "jsx": "preserve",
-    "baseUrl": ".",                             // ✅ required for path aliases
-    "ignoreDeprecations": "6.0",
     "paths": {
       "@/*": ["./*"],
-      "@/app-components/*": ["app/components/*"],  // ✅ components inside app/
-      "@/components/*": ["components/*"],          // ✅ components outside app/
-      "@/app/*": ["app/*"]                         // optional: for other app imports
+      "@/app-components/*": ["./app/components/*"],
+      "@/components/*": ["./components/*"],
+      "@/app/*": ["./app/*"]
     },
     "plugins": [
       { "name": "next" }
