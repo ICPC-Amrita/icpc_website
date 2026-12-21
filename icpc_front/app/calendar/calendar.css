@@ -1,0 +1,217 @@
+/* Scoped handmade-paper editorial styling matched to the 2027 calendar cover */
+
+.archival-page {
+  font-family: var(--font-archival-body), Georgia, "Times New Roman", serif;
+  color: #363532;
+  background-color: #f4f1ec;
+}
+
+.archival-display {
+  font-family: var(--font-archival-display), Georgia, "Times New Roman", serif;
+}
+
+/* Clean solid editorial surfaces (no background texture) */
+.parchment-surface {
+  background-color: #f1ede8;
+}
+
+.paper-surface {
+  background-color: #f8f6f2;
+}
+
+.ink-surface {
+  background-color: #2f2e2b;
+}
+
+/* Clean straight double hairline divider */
+.chevron-band {
+  height: 5px;
+  width: 100%;
+  border-top: 1px solid rgba(91, 89, 85, 0.45);
+  border-bottom: 1px solid rgba(91, 89, 85, 0.25);
+}
+
+.chevron-band-light {
+  height: 5px;
+  width: 100%;
+  border-top: 1px solid rgba(229, 223, 213, 0.4);
+  border-bottom: 1px solid rgba(229, 223, 213, 0.2);
+}
+
+/* Fine engraved double-rule frame */
+.engraved-frame {
+  border: 1px solid #c6bfb3;
+  box-shadow:
+    inset 0 0 0 5px #f6f4f0,
+    inset 0 0 0 6px rgba(91, 89, 85, 0.3);
+}
+
+.engraved-frame-parchment {
+  border: 1px solid #bdb5a7;
+  box-shadow:
+    inset 0 0 0 6px #eeeae3,
+    inset 0 0 0 7px rgba(91, 89, 85, 0.35);
+}
+
+/* Editorial drop cap matching cover crimson */
+.archival-dropcap::first-letter {
+  font-family: var(--font-archival-display), Georgia, serif;
+  float: left;
+  font-size: 3.6rem;
+  line-height: 0.82;
+  padding-right: 0.5rem;
+  padding-top: 0.25rem;
+  font-weight: 700;
+  color: #b02916;
+}
+
+/* Subtle folio reveal transition */
+@keyframes folio-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.folio-turn {
+  animation: folio-reveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folio-turn {
+    animation: none;
+  }
+}
+
+/* Smooth slide-over drawer reveal */
+@keyframes drawer-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.drawer-in {
+  animation: drawer-slide-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer-in {
+    animation: none;
+  }
+}
+
+/* Smooth 60fps scroll-linked hero transitions driven by --hero-p (0 -> 1) */
+.hero-scroll-content {
+  transform: translate3d(0, calc(var(--hero-p, 0) * -44px), 0);
+  opacity: calc(1 - var(--hero-p, 0) * 0.48);
+  will-change: transform, opacity;
+}
+
+.hero-scroll-skyline {
+  transform: translate3d(0, calc(var(--hero-p, 0) * -20px), 0)
+    scale(calc(1 + var(--hero-p, 0) * 0.035));
+  opacity: calc(1 - var(--hero-p, 0) * 0.25);
+  will-change: transform, opacity;
+}
+
+.hero-scroll-cue {
+  opacity: calc(1 - var(--hero-p, 0) * 3.2);
+  transform: translate3d(0, calc(var(--hero-p, 0) * 14px), 0);
+  transition: opacity 0.2s ease-out;
+}
+
+@keyframes gentle-cue-bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+.cue-bob {
+  animation: gentle-cue-bob 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-content,
+  .hero-scroll-skyline,
+  .hero-scroll-cue {
+    transform: none;
+    opacity: 1;
+  }
+  .cue-bob {
+    animation: none;
+  }
+}
+
+/* Thin archival reading-progress indicator fixed at top of viewport */
+.reading-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 60;
+  pointer-events: none;
+  background: transparent;
+}
+
+.reading-progress-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #b02916 0%, #8e2011 100%);
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+  will-change: transform;
+}
+
+/* Lightweight IntersectionObserver scroll-reveal */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Open hardcover book-spread center spine shadow */
+.book-spread {
+  box-shadow:
+    0 24px 55px rgba(47, 46, 43, 0.16),
+    0 2px 0 #d8d1c5,
+    0 5px 0 #f6f4f0,
+    0 7px 0 #c6bfb3;
+}
+
+@media (min-width: 1024px) {
+  .book-page-left {
+    box-shadow: inset -22px 0 30px -26px rgba(47, 46, 43, 0.32);
+  }
+  .book-page-right {
+    box-shadow: inset 22px 0 30px -26px rgba(47, 46, 43, 0.22);
+  }
+}
