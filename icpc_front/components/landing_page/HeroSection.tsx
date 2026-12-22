@@ -211,6 +211,12 @@ export default function HeroSection() {
                 >
                   Women Only Waitlist
                 </Link>
+                <Link
+                  href="/icpc_landing"
+                  className="col-span-2 inline-flex items-center justify-center bg-contest-blue-dark hover:opacity-90 active:opacity-80 text-white text-base sm:text-lg font-semibold px-6 sm:px-8 py-3 rounded-lg transition-all shadow-sm hover:shadow"
+                >
+                  View Onsite Schedule
+                </Link>
               </div>
             </div>
 

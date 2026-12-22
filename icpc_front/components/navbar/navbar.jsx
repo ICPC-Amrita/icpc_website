@@ -389,7 +389,6 @@ export default function Navbar({ open, hero, darkSection }) {
         { label: "Preparation", href: "/beginner-guide", type: "link" },
         { label: "Selection Process", href: "/onsite-selection-process", type: "link", cta: "bg-red-600 hover:bg-red-700" },
         { label: "Contest Rules", href: "/contest-environment-rules-instructions", type: "link", cta: "bg-contest-blue hover:opacity-90" },
-        { label: "Schedule", href: "/icpc_landing", type: "link", cta: "bg-contest-blue hover:bg-contest-blue-dark" },
         { label: "FAQs", href: "#faq", type: "scroll" },
         {
           label: "Explore",
@@ -399,6 +398,7 @@ export default function Navbar({ open, hero, darkSection }) {
             { name: "Ambassador Program", href: "/ambassador-program" },
             { name: "Hall of Fame", href: "/halloffame" },
             { name: "Gallery", href: "/gallery" },
+            { name: "Schedule", href: "/icpc_landing" },
             { name: "Calendar", href: "/calendar" },
             ...archiveweblinks,
           ],
