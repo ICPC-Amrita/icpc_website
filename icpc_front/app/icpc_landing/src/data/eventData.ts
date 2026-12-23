@@ -222,7 +222,10 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "01-01-2027",
     timePlaceholder: "08:00 - 11:30",
     title: "Team Arrival & Campus Entry",
-    locations: { amritapuri: "Main Campus Entry" },
+    locations: {
+      amritapuri: "Main Campus Entry",
+      coimbatore: "Main Campus Entry",
+    },
     description: "Official arrival and campus entry for regional teams.",
   },
   {
@@ -231,7 +234,10 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "01-01-2027",
     timePlaceholder: "09:00 - 13:00",
     title: "Help Desk",
-    locations: { amritapuri: "Front lobby" },
+    locations: {
+      amritapuri: "Front lobby",
+      coimbatore: "Sandeepani Hall, Ground floor, Academic Block 2 (AB2)",
+    },
     description: "Participant assistance and registration support.",
   },
   {
@@ -240,7 +246,10 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "01-01-2027",
     timePlaceholder: "09:00 - 13:00",
     title: "TRDS Counter",
-    locations: { amritapuri: "TBA" },
+    locations: {
+      amritapuri: "TBA",
+      coimbatore: "Sandeepani Hall, Ground floor, Academic Block 2 (AB2)",
+    },
     description: "Team Reference Document submission and verification.",
   },
   {
@@ -249,7 +258,10 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "01-01-2027",
     timePlaceholder: "—",
     title: "Lounge Area",
-    locations: { amritapuri: "Front Area near lift" },
+    locations: {
+      amritapuri: "Front Area near lift",
+      coimbatore: "—",
+    },
     description: "Designated waiting and team lounge area.",
   },
   {
@@ -258,7 +270,10 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "01-01-2027",
     timePlaceholder: "09:00 - 13:00",
     title: "Goodie Distribution",
-    locations: { amritapuri: "Amriteshwari Hall" },
+    locations: {
+      amritapuri: "Amriteshwari Hall",
+      coimbatore: "Sandeepani Hall, Ground floor, Academic Block 2 (AB2)",
+    },
     description: "Distribution of participant kits and official regional merchandise.",
   },
   {
@@ -276,7 +291,10 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "01-01-2027",
     timePlaceholder: "14:00 - 15:00",
     title: "Lunch Break",
-    locations: { amritapuri: "Designated Dining Area" },
+    locations: {
+      amritapuri: "Designated Dining Area",
+      coimbatore: "Respective hostel messes",
+    },
     description: "Afternoon lunch break for contestants and coaches.",
   },
   {
@@ -285,7 +303,10 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "01-01-2027",
     timePlaceholder: "15:30 - 17:00",
     title: "Opening Ceremony",
-    locations: { amritapuri: "Acharya Hall" },
+    locations: {
+      amritapuri: "Acharya Hall",
+      coimbatore: "Sandeepani Hall, Ground floor, Academic Block 2 (AB2)",
+    },
     description: "Official inaugural ceremony and regional address.",
     isFeatured: true,
   },
@@ -295,7 +316,10 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "01-01-2027",
     timePlaceholder: "17:00 - 18:00",
     title: "Practice Contest / System Familiarisation",
-    locations: { amritapuri: "Contest Labs" },
+    locations: {
+      amritapuri: "Contest Labs",
+      coimbatore: "Computer Labs (Ground & 1st floor), AB2",
+    },
     description: "Workstation, compiler, and judge system familiarisation.",
     isFeatured: true,
   },
@@ -314,7 +338,10 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "01-01-2027",
     timePlaceholder: "19:00 - 21:00",
     title: "Banquet Dinner & Cultural Interaction",
-    locations: { amritapuri: "Banquet Hall" },
+    locations: {
+      amritapuri: "Banquet Hall",
+      coimbatore: "Swimming Pool lawns",
+    },
     description: "Official banquet dinner and cultural exchange.",
     isFeatured: true,
   },
@@ -324,7 +351,10 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "02-01-2027",
     timePlaceholder: "08:00 - 08:30",
     title: "Breakfast",
-    locations: { amritapuri: "Dining Area" },
+    locations: {
+      amritapuri: "Dining Area",
+      coimbatore: "Respective hostel messes",
+    },
     description: "Morning breakfast prior to contest reporting.",
   },
   {
@@ -333,7 +363,10 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "02-01-2027",
     timePlaceholder: "08:30 - 09:15",
     title: "Participant Reporting & Seating",
-    locations: { amritapuri: "Contest Labs" },
+    locations: {
+      amritapuri: "Contest Labs",
+      coimbatore: "Computer Labs (Ground & 1st floor), AB2",
+    },
     description: "Team reporting and workstation seating.",
   },
   {
@@ -342,7 +375,10 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "02-01-2027",
     timePlaceholder: "09:15 - 09:30",
     title: "Final Contest Instructions",
-    locations: { amritapuri: "Contest Labs" },
+    locations: {
+      amritapuri: "Contest Labs",
+      coimbatore: "Computer Labs (Ground & 1st floor), AB2",
+    },
     description: "Pre-contest briefing and rules confirmation.",
   },
   {
@@ -351,7 +387,10 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "02-01-2027",
     timePlaceholder: "09:30 - 14:30",
     title: "Main ICPC Contest (5 Hours)",
-    locations: { amritapuri: "Contest Labs" },
+    locations: {
+      amritapuri: "Contest Labs",
+      coimbatore: "Computer Labs (Ground & 1st floor), AB2",
+    },
     description: "Five-hour official ICPC Asia West Amritapuri Regional Contest.",
     isFeatured: true,
   },
@@ -361,7 +400,10 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "02-01-2027",
     timePlaceholder: "14:30 - 15:30",
     title: "Lunch Break",
-    locations: { amritapuri: "Dining Area" },
+    locations: {
+      amritapuri: "Dining Area",
+      coimbatore: "Respective hostel messes",
+    },
     description: "Post-contest lunch break.",
   },
   {
@@ -370,7 +412,10 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "02-01-2027",
     timePlaceholder: "15:30 - 16:00",
     title: "Auditorium Preparation & Participant Assembly",
-    locations: { amritapuri: "Main Auditorium" },
+    locations: {
+      amritapuri: "Main Auditorium",
+      coimbatore: "Amriteshwari Hall, 1st floor, Convention Centre",
+    },
     description: "Assembly of teams, coaches, and guests for the closing session.",
   },
   {
@@ -379,7 +424,10 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "02-01-2027",
     timePlaceholder: "16:00 - 17:30",
     title: "Closing Ceremony & Awards",
-    locations: { amritapuri: "Main Auditorium" },
+    locations: {
+      amritapuri: "Main Auditorium",
+      coimbatore: "Amriteshwari Hall, 1st floor, Convention Centre",
+    },
     description: "Final standings reveal, medal presentation, and awards.",
     isFeatured: true,
   },
@@ -389,7 +437,10 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "02-01-2027",
     timePlaceholder: "17:30 - 18:00",
     title: "Media Interaction & Photography",
-    locations: { amritapuri: "Stage / Lobby" },
+    locations: {
+      amritapuri: "Stage / Lobby",
+      coimbatore: "Amriteshwari Hall, 1st floor, Convention Centre",
+    },
     description: "Winner portraits and post-ceremony media interaction.",
   },
 ];
