@@ -15,7 +15,7 @@ interface DayTab {
 
 const DAY_TABS: DayTab[] = [
   { id: "Dec 31", label: "Dec 31", sublabel: "31-12-2026 · Eve Program" },
-  { id: "Day 0", label: "Day 0", sublabel: "31-12-2026 · DJ Party" },
+  { id: "Day 0", label: "Day 0", sublabel: "31-12-2026 · DJ Party & Banquet dinner" },
   { id: "Day 1", label: "Day 1", sublabel: "01-01-2027 · Arrival & Opening" },
   { id: "Day 2", label: "Day 2", sublabel: "02-01-2027 · Main Contest" },
   { id: "All", label: "All Days", sublabel: "Full Itinerary" },
