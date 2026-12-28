@@ -36,10 +36,14 @@ export interface ScheduleEvent {
   datePlaceholder: string;
   timePlaceholder: string;
   title: string;
+  titleOverrides?: Partial<Record<CampusId, string>>;
   locations: Partial<Record<CampusId, string>>;
   description: string;
+  descriptionOverrides?: Partial<Record<CampusId, string>>;
   isFeatured?: boolean;
+  featuredOverrides?: Partial<Record<CampusId, boolean>>;
   amritapuriOnly?: boolean;
+  campuses?: CampusId[];
 }
 
 export interface SponsorItem {
@@ -217,6 +221,17 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     amritapuriOnly: true,
   },
   {
+    id: "day0-coimbatore-dj-party",
+    dayLabel: "Day 0",
+    datePlaceholder: "31-12-2026",
+    timePlaceholder: "20:00 - 01:00",
+    title: "DJ Party",
+    locations: { coimbatore: "University Ground" },
+    description: "DJ party and New Year Eve celebration.",
+    isFeatured: true,
+    campuses: ["coimbatore"],
+  },
+  {
     id: "day1-arrival",
     dayLabel: "Day 1",
     datePlaceholder: "01-01-2027",
@@ -338,12 +353,21 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     datePlaceholder: "01-01-2027",
     timePlaceholder: "19:00 - 21:00",
     title: "Banquet Dinner & Cultural Interaction",
+    titleOverrides: {
+      coimbatore: "Dinner",
+    },
     locations: {
       amritapuri: "Banquet Hall",
-      coimbatore: "Swimming Pool lawns",
+      coimbatore: "Respective hostel messes",
     },
     description: "Official banquet dinner and cultural exchange.",
+    descriptionOverrides: {
+      coimbatore: "Dinner service at respective hostel messes.",
+    },
     isFeatured: true,
+    featuredOverrides: {
+      coimbatore: false,
+    },
   },
   {
     id: "day2-breakfast",

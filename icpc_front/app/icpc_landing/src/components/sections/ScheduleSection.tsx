@@ -8,13 +8,14 @@ import { Reveal, SectionHeading } from "@/app/icpc_landing/src/components/ui/Mot
 import { useCampus } from "@/app/icpc_landing/src/context/CampusContext";
 
 interface DayTab {
-  id: "Dec 31" | "Day 1" | "Day 2" | "All";
+  id: "Dec 31" | "Day 0" | "Day 1" | "Day 2" | "All";
   label: string;
   sublabel: string;
 }
 
 const DAY_TABS: DayTab[] = [
   { id: "Dec 31", label: "Dec 31", sublabel: "31-12-2026 · Eve Program" },
+  { id: "Day 0", label: "Day 0", sublabel: "31-12-2026 · DJ Party" },
   { id: "Day 1", label: "Day 1", sublabel: "01-01-2027 · Arrival & Opening" },
   { id: "Day 2", label: "Day 2", sublabel: "02-01-2027 · Main Contest" },
   { id: "All", label: "All Days", sublabel: "Full Itinerary" },
@@ -26,15 +27,28 @@ export function ScheduleSection() {
   const { selectedCampus, campusConfig } = useCampus();
 
   const hasDec31Events = !selectedCampus || selectedCampus === "amritapuri";
-  const visibleTabs = hasDec31Events
-    ? DAY_TABS
-    : DAY_TABS.filter((tab) => tab.id !== "Dec 31");
+  const hasDay0Events = selectedCampus === "coimbatore";
+  const visibleTabs = DAY_TABS.filter((tab) => {
+    if (tab.id === "Dec 31") return hasDec31Events;
+    if (tab.id === "Day 0") return hasDay0Events;
+    return true;
+  });
   const activeDay: DayTab["id"] =
-    !hasDec31Events && selectedDay === "Dec 31" ? "Day 1" : selectedDay;
+    !hasDec31Events && selectedDay === "Dec 31"
+      ? hasDay0Events
+        ? "Day 0"
+        : "Day 1"
+      : !hasDay0Events && selectedDay === "Day 0"
+        ? "Day 1"
+        : selectedDay;
 
-  const campusEvents = hasDec31Events
-    ? SCHEDULE_EVENTS
-    : SCHEDULE_EVENTS.filter((event) => !event.amritapuriOnly);
+  const campusEvents = SCHEDULE_EVENTS.filter((event) => {
+    if (event.amritapuriOnly && !hasDec31Events) return false;
+    if (event.campuses && (!selectedCampus || !event.campuses.includes(selectedCampus))) {
+      return false;
+    }
+    return true;
+  });
 
   const hasCampusLocations = campusEvents.some((event) =>
     Boolean(getScheduleLocation(event, selectedCampus))
@@ -59,8 +73,8 @@ export function ScheduleSection() {
             subtitle={
               campusConfig && !hasDec31Events
                 ? hasCampusLocations
-                  ? `Select a day below to view timings and sessions for ${campusConfig.name} Campus (Jan 1 – Jan 2).`
-                  : `Select a day below to view timings and sessions for ${campusConfig.name} Campus (Jan 1 – Jan 2). Campus-specific hall locations will be announced soon.`
+                  ? `Select a day below to view timings and sessions for ${campusConfig.name} Campus (${hasDay0Events ? "Dec 31 – Jan 2" : "Jan 1 – Jan 2"}).`
+                  : `Select a day below to view timings and sessions for ${campusConfig.name} Campus (${hasDay0Events ? "Dec 31 – Jan 2" : "Jan 1 – Jan 2"}). Campus-specific hall locations will be announced soon.`
                 : "Select a day below to view timings, sessions, and campus venues."
             }
             align="left"
@@ -123,12 +137,16 @@ export function ScheduleSection() {
             >
               {filteredEvents.map((event) => {
                 const location = getScheduleLocation(event, selectedCampus);
+                const isFeatured =
+                  selectedCampus && event.featuredOverrides?.[selectedCampus] !== undefined
+                    ? event.featuredOverrides[selectedCampus]
+                    : event.isFeatured;
 
                 return (
                 <article
                   key={event.id}
                   className={`py-4 sm:py-5 px-3 sm:px-5 grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-6 items-start transition-colors duration-150 ${
-                    event.isFeatured
+                    isFeatured
                       ? "bg-cream/65 border-l-4 border-l-brick"
                       : "bg-white hover:bg-cream/30"
                   }`}
@@ -154,16 +172,16 @@ export function ScheduleSection() {
                   <div className="md:col-span-6">
                     <div className="flex flex-wrap items-center gap-2">
                       <h3 className="font-heading font-bold text-base text-maroon">
-                        {event.title}
+                        {(selectedCampus && event.titleOverrides?.[selectedCampus]) || event.title}
                       </h3>
-                      {event.isFeatured && (
+                      {isFeatured && (
                         <span className="text-xs font-editorial italic text-brick font-semibold">
                           Key Event
                         </span>
                       )}
                     </div>
                     <p className="mt-0.5 text-sm text-brown-muted leading-relaxed">
-                      {event.description}
+                      {(selectedCampus && event.descriptionOverrides?.[selectedCampus]) || event.description}
                     </p>
                   </div>
 
