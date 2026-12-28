@@ -225,9 +225,9 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     dayLabel: "Day 0",
     datePlaceholder: "31-12-2026",
     timePlaceholder: "20:00 - 01:00",
-    title: "DJ Party",
+    title: "DJ Party & Banquet dinner",
     locations: { coimbatore: "University Ground" },
-    description: "DJ party and New Year Eve celebration.",
+    description: "DJ party, banquet dinner, and New Year Eve celebration.",
     isFeatured: true,
     campuses: ["coimbatore"],
   },
@@ -362,7 +362,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     },
     description: "Official banquet dinner and cultural exchange.",
     descriptionOverrides: {
-      coimbatore: "Dinner service at respective hostel messes.",
+      coimbatore: "Evening dinner service.",
     },
     isFeatured: true,
     featuredOverrides: {
