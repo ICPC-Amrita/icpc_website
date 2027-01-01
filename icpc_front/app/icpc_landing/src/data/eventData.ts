@@ -247,7 +247,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     id: "day1-helpdesk",
     dayLabel: "Day 1",
     datePlaceholder: "01-01-2027",
-    timePlaceholder: "09:00 - 13:00",
+    timePlaceholder: "09:00 - 12:30",
     title: "Help Desk",
     locations: {
       amritapuri: "Front lobby",
@@ -259,7 +259,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     id: "day1-trds",
     dayLabel: "Day 1",
     datePlaceholder: "01-01-2027",
-    timePlaceholder: "09:00 - 13:00",
+    timePlaceholder: "09:00 - 12:30",
     title: "TRDS Counter",
     locations: {
       amritapuri: "TBA",
@@ -283,7 +283,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     id: "day1-goodies",
     dayLabel: "Day 1",
     datePlaceholder: "01-01-2027",
-    timePlaceholder: "09:00 - 13:00",
+    timePlaceholder: "09:00 - 12:30",
     title: "Goodie Distribution",
     locations: {
       amritapuri: "Amriteshwari Hall",
@@ -304,7 +304,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     id: "day1-lunch",
     dayLabel: "Day 1",
     datePlaceholder: "01-01-2027",
-    timePlaceholder: "14:00 - 15:00",
+    timePlaceholder: "12:30 - 13:30",
     title: "Lunch Break",
     locations: {
       amritapuri: "Designated Dining Area",
@@ -339,15 +339,6 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     isFeatured: true,
   },
   {
-    id: "day1-refreshments",
-    dayLabel: "Day 1",
-    datePlaceholder: "01-01-2027",
-    timePlaceholder: "18:00 - 19:00",
-    title: "Free Time & Refreshments",
-    locations: { amritapuri: "Campus" },
-    description: "Evening break and refreshments across campus.",
-  },
-  {
     id: "day1-banquet",
     dayLabel: "Day 1",
     datePlaceholder: "01-01-2027",
@@ -373,7 +364,7 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     id: "day2-breakfast",
     dayLabel: "Day 2",
     datePlaceholder: "02-01-2027",
-    timePlaceholder: "08:00 - 08:30",
+    timePlaceholder: "07:00 - 08:30",
     title: "Breakfast",
     locations: {
       amritapuri: "Dining Area",
